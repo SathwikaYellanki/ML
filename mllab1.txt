@@ -1,0 +1,209 @@
+# 1. Read a CSV file
+
+from google.colab import files
+uploaded = files.upload()
+
+import pandas as pd
+
+dataframe = pd.read_csv("train.csv")
+
+print(dataframe.head(5))
+
+
+# 2. Write a CSV file
+
+import pandas as pd
+
+data = {
+    "ID":[1,2,3],
+    "Name":["Rahul","Anita","John"],
+    "Age":[20,21,22]
+}
+
+df = pd.DataFrame(data)
+
+# save file
+df.to_csv("students.csv", index=False)
+
+print("File saved successfully")
+
+# 3. Read an Excel file
+
+from google.colab import files
+uploaded = files.upload()
+!pip install openpyxl
+
+import pandas as pd
+
+df = pd.read_excel("students.xlsx")
+
+print(df.head(5))
+# 4. Write an Excel file
+
+!pip install openpyxl
+
+
+import pandas as pd
+data = {
+    "ID":[1,2,3],
+    "Name":["Rahul","Anita","John"],
+    "Age":[20,21,22]
+}
+df = pd.DataFrame(data)
+# write excel file
+df.to_excel("students.xlsx", index=False)
+print("Excel file created successfully")
+
+
+from google.colab import files
+files.download("students.xlsx")
+# Function for Bayes Rule
+
+def bayes_rule(p_absent_and_friday, p_friday):
+    return p_absent_and_friday / p_friday
+
+
+1b# Given probabilities
+p_absent_and_friday = 0.03
+p_friday = 0.20
+
+
+# Calculate probability
+p_absent_given_friday = bayes_rule(p_absent_and_friday, p_friday)
+
+
+print("The probability that a student is absent given that today is Friday is:",
+      p_absent_given_friday * 100, "%")
+
+2import sqlite3
+
+# create connection
+conn = sqlite3.connect("SampleDB.db")
+
+# create cursor
+cur = conn.cursor()
+
+# create table
+cur.execute("CREATE TABLE IF NOT EXISTS students(id INT, name TEXT, age INT)")
+
+# insert records
+cur.execute("INSERT INTO students VALUES(1,'Rahul',20)")
+cur.execute("INSERT INTO students VALUES(2,'Anita',21)")
+cur.execute("INSERT INTO students VALUES(3,'John',22)")
+
+conn.commit()
+
+# fetch records
+cur.execute("SELECT * FROM students")
+result = cur.fetchall()
+
+print("Student Details are:")
+for x in result:
+    print(x)
+
+# close connection
+conn.close()
+ 
+3# pip install scikit-learn
+
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.datasets import load_iris
+import random
+
+
+# load dataset
+data_iris = load_iris()
+
+# target labels
+label_target = data_iris.target_names
+
+print("Sample Data from Iris Dataset")
+print("*"*30)
+
+
+# display sample data
+for i in range(10):
+    rn = random.randint(0,120)
+    print(data_iris.data[rn], "->", label_target[data_iris.target[rn]])
+
+
+# create feature and target arrays
+X = data_iris.data
+y = data_iris.target
+
+
+# split training and testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=1)
+
+
+print("Training dataset length:", len(X_train))
+print("Testing dataset length:", len(X_test))
+
+
+# KNN Model
+try:
+
+    nn = int(input("Enter number of neighbors: "))
+
+    knn = KNeighborsClassifier(nn)
+
+    knn.fit(X_train, y_train)
+
+    print("The Score is:", knn.score(X_test, y_test))
+
+    test_data = input("Enter Test Data: ").split(",")
+
+    for i in range(len(test_data)):
+        test_data[i] = float(test_data[i])
+
+    v = knn.predict([test_data])
+
+    print("Predicted output is:", label_target[v])
+
+except:
+    print("Please supply valid input")
+
+4from sklearn.cluster import KMeans
+import numpy as np
+
+# input data
+X = np.array([
+[1.713,1.586],
+[0.180,1.786],
+[0.353,1.240],
+[0.940,1.566],
+[1.486,0.759],
+[1.266,1.106],
+[1.540,0.419],
+[0.459,1.799],
+[0.773,0.186]
+])
+
+y = np.array([0,1,1,0,1,0,1,1,1])
+
+kmeans = KMeans(n_clusters=3, random_state=0).fit(X,y)
+
+print("The input data is")
+print("VAR1 \t VAR2 \t CLASS")
+
+i = 0
+for val in X:
+    print(val[0], "\t", val[1], "\t", y[i])
+    i = i + 1
+
+print("="*20)
+
+# test data
+test_data = []
+
+VAR1 = float(input("Enter Value for VAR1: "))
+VAR2 = float(input("Enter Value for VAR2: "))
+
+test_data.append(VAR1)
+test_data.append(VAR2)
+
+print("="*20)
+
+print("The predicted Class is:", kmeans.predict([test_data]))
